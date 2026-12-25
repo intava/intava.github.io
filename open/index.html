@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#17171C">
+<title>인타바</title>
+<style>:root{color-scheme:dark}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#17171C;font:700 16.5px/1.6 -apple-system,BlinkMacSystemFont,system-ui,sans-serif}a{padding:13px 28px;border-radius:999px;background:#F7F7F8;color:#17171C;text-decoration:none}</style>
+</head>
+<body>
+<!-- 앱이 깔려 있으면 이 쪽은 뜨지 않고 앱이 열린다(유니버설 링크). 뜨면 앱이 없는 것이라 App Store로 넘긴다. 단추는 스크립트가 막혔거나 스토어에서 돌아왔을 때용 -->
+<a href="https://apps.apple.com/app/id6799622371">App Store</a>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),l=q.get('l'),r=(q.get('r')||'').replace(/[^a-z0-9]+/g,'_').slice(0,32);
+var cc={ko:'kr/',ja:'jp/',zh:'cn/'}[l]||'';
+if(!/^(ko|en|ja|zh)$/.test(l))l='en';
+var url='https://apps.apple.com/'+cc+'app/id6799622371';
+document.querySelector('a').href=url;
+if(navigator.webdriver)return;
+// 횟수만 센다 — 식별자 · 쿠키 · 저장소 없음. 막히거나 실패해도 그대로 넘어간다
+if(location.hostname==='intava.github.io'&&r)try{fetch('https://aburomnmrfifiencfmhf.supabase.co/rest/v1/rpc/usage_event',{method:'POST',keepalive:true,credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/json',apikey:'sb_publishable_3zcaZLqCvnbpkGhU_hL_0g_oBQE_-d4',Authorization:'Bearer sb_publishable_3zcaZLqCvnbpkGhU_hL_0g_oBQE_-d4'},body:JSON.stringify({p_kind:'share_page_store',p_day:new Date().toISOString().slice(0,10),p_app_version:'web',p_platform:'web',p_locale:l,p_cohort_day:null,p_source:r,p_n:1})}).catch(function(){})}catch(e){}
+location.replace(url);
+})();
+</script>
+</body>
+</html>
