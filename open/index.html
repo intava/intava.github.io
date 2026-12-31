@@ -13,7 +13,8 @@
 <a href="https://apps.apple.com/app/id6799622371">App Store</a>
 <script>
 (function(){
-var q=new URLSearchParams(location.search),l=q.get('l'),r=(q.get('r')||'').replace(/[^a-z0-9]+/g,'_').slice(0,32);
+// 내 루틴 · 타이머 공유(1.10.0)는 r 대신 i(서버에 둔 번호)나 d(주소에 담긴 루틴, 예전 시험 링크)로 온다 — 무슨 루틴인지는 보내지 않고 「my」 하나로 센다
+var q=new URLSearchParams(location.search),l=q.get('l'),r=q.get('i')||q.get('d')?'my':(q.get('r')||'').replace(/[^a-z0-9]+/g,'_').slice(0,32);
 var cc={ko:'kr/',ja:'jp/',zh:'cn/'}[l]||'';
 if(!/^(ko|en|ja|zh)$/.test(l))l='en';
 var url='https://apps.apple.com/'+cc+'app/id6799622371';
