@@ -1,10 +1,955 @@
-<!doctype html>
-<html lang="ko">
-<head>
+<!DOCTYPE html>
+<html lang="ko"><head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
-<title>인타바</title>
-<meta http-equiv="refresh" content="0;url=https://yunuchoiii.github.io/intava-pages/">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>인타바 — 운동에 집중하는 무료 인터벌 타이머</title>
+<meta name="description" content="폰은 내려놓고, 운동에 집중하세요. 인타바는 웨이트 트레이닝의 세트 휴식부터 타바타·HIIT·서킷까지 쓰는 iOS 인터벌 운동 타이머예요. 운동과 휴식이 바뀔 때 소리와 진동으로 알려주고, 운동 기록은 자동으로 남아요. 핵심 타이머 기능은 모두 무료예요.">
+<link rel="canonical" href="https://intava.github.io/">
+<meta name="apple-itunes-app" content="app-id=6799622371">
+<link rel="icon" href="./icon.png">
+<link rel="apple-touch-icon" href="./icon.png">
+<meta name="theme-color" content="#17171C">
+<meta property="og:site_name" content="인타바">
+<meta property="og:type" content="website">
+<meta property="og:title" content="무료 인터벌 타이머, 인타바">
+<meta property="og:description" content="운동 시간부터 세트 사이 휴식까지, 인타바가 알아서 알려드려요. 폰을 내려놓고 운동에 집중하도록 만든 iOS 인터벌 타이머. 핵심 기능은 모두 무료예요.">
+<meta property="og:image" content="https://intava.github.io/og.png?v=3">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://intava.github.io/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image:alt" content="인터벌 타이머에 돈 쓰지 마세요.">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "인타바",
+  "alternateName": "intava",
+  "applicationCategory": "HealthApplication",
+  "applicationSubCategory": "인터벌 타이머",
+  "operatingSystem": "iOS 16.4 or later",
+  "url": "https://intava.github.io/",
+  "downloadUrl": "https://apps.apple.com/kr/app/id6799622371",
+  "installUrl": "https://apps.apple.com/kr/app/id6799622371",
+  "image": "https://intava.github.io/og.png",
+  "inLanguage": ["ko", "en", "ja", "zh-Hans"],
+  "description": "웨이트 트레이닝 세트 휴식과 타바타·HIIT·서킷 트레이닝을 위한 인터벌 타이머. 화면을 보지 않아도 소리와 진동이 구간을 알려주고, 운동이 끝나면 기록이 자동으로 남습니다. 핵심 타이머 기능은 무료입니다.",
+  "featureList": [
+    "운동·휴식 구간을 소리와 진동으로 알림",
+    "세트 사이·종목 사이 휴식 시간 자동 관리",
+    "잠금 화면 라이브 액티비티와 다이내믹 아일랜드 타이머",
+    "앱을 종료해도 울리는 백그라운드 알림",
+    "기본 설정에서 음악을 멈추거나 줄이지 않는 알림음",
+    "운동 기록 자동 저장 및 월 캘린더",
+    "루틴·서킷 구성과 라운드 반복",
+    "선택적 로그인과 기기 간 동기화"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Seowon Choi"
+  }
+}
+</script>
+
+<style>
+:root{
+  --bg:#17171C; --surface:#2A2A34; --band:#1D1D24;
+  --text:#F7F7F8; --sub:#9A9EA6; --dim:#6E7279;
+  --line:rgba(255,255,255,0.09);
+  --teal:#1FB3A1; --teal-t:#5FD8C6;
+  --warmup:#C96A1E; --work:#D32F3E; --rest:#12897C;
+  --switch:#2B5BD7; --cool:#3E6B8F;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",system-ui,sans-serif;
+  font-size:16.5px;line-height:1.7;
+  word-break:keep-all;overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--teal-t);text-decoration:none}
+a:hover{color:var(--text)}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-0.024em;line-height:1.28}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+.narrow{max-width:640px}
+
+
+/* ---- 세트 휴식 계획(웨이트) ---- */
+.plan{border-radius:24px;background:var(--surface);padding:22px 22px 18px;box-shadow:0 0 0 1px var(--line)}
+.plan-h{margin:0 0 14px;display:flex;flex-direction:column;gap:2px}
+.plan-h span:first-child{font-size:18px;font-weight:700;letter-spacing:-0.02em}
+.plan-m{font-size:13.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+.plan-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.plan-list li{display:grid;grid-template-columns:6.4em 1fr 2.6em;align-items:center;gap:10px;font-size:14px;color:var(--sub)}
+.plan-list i{display:block;height:10px;border-radius:999px;width:var(--w)}
+.plan-list .pw i{background:var(--work)}
+.plan-list .pr i{background:var(--rest)}
+.plan-list .pf{opacity:.55}
+.plan-list .pt{text-align:right;font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
+.plan-list .pn{grid-template-columns:1fr;color:var(--text);font-weight:600;padding-top:4px;border-top:1px solid var(--line);margin-top:2px}
+.plan-f{margin:14px 0 0;font-size:13px;color:var(--dim)}
+.feat-rest .desc + .desc{margin-top:10px}
+
+/* ---- hero ---- */
+.hero{
+  position:relative;overflow:hidden;text-align:center;
+  padding:56px 0 0;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(58% 42% at 50% -6%, rgba(31,179,161,0.22), rgba(31,179,161,0) 70%);
+}
+.hero .wrap{position:relative}
+.lockup{width:168px;height:auto;margin:0 auto}
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:22px;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,0.03);
+  color:var(--sub);font-size:13px;
+}
+.badge .bd{width:6px;height:6px;border-radius:999px;background:var(--teal-t);flex:none}
+h1{margin:18px auto 0;font-size:32px;max-width:11.5em}
+.lead{margin:16px auto 0;color:var(--sub);font-size:17px;line-height:1.65;max-width:26em}
+.cta{
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-top:26px;min-height:54px;padding:0 34px;
+  background:var(--teal);color:#0B1B18;font-weight:700;font-size:17px;
+  border-radius:999px;box-shadow:0 6px 28px rgba(31,179,161,0.32);
+}
+.cta:hover{background:#2BC4B1;color:#0B1B18}
+.fine{margin:14px 0 0;color:var(--dim);font-size:13px;letter-spacing:-0.01em}
+
+/* ---- hero phones ---- */
+.stage{position:relative;margin-top:40px;padding-bottom:8px}
+/* 배경 색 번짐은 여기서 칠하지 않는다. 폰마다 자기 색 번짐을 데리고 있어서
+   (`.card::before`) 화면을 바꾸거나 순서를 바꿔도 배경이 저절로 따라온다.
+   전에 이 자리에 다섯 색을 고정으로 깔고 blur() 를 걸었더니, 상자 경계가
+   직선으로 드러나고 사진과 색이 어긋나기 시작했다. */
+
+/* 다섯 구간을 한 화면에 다 세워 놓고, 밀면 한쪽으로 빠진 카드가 반대쪽에서
+   돌아오는 무한 캐러셀. 스크롤은 이 상자 안에서만 일어난다.
+   - `overflow-y:hidden` 으로 세로 스크롤을 막는다. 대신 위아래 여백을 넉넉히
+     둬서 폰 그림자와 색 번짐이 그 안에 들어오게 한다(잘리면 직선으로 끊긴다).
+   - `scroll-behavior` 는 auto 여야 한다. 무한 루프의 점프가 애니메이션되면
+     되감기는 게 보인다.
+   - `--pitch` 는 카드 중심 간격을 카드 폭에 대한 비로 준다(작을수록 많이 겹친다). */
+.deck{
+  /* 카드는 서로 겹치지 않는다. 겹쳐 두면 z-index·그림자·잘림이 전부 서로
+     물려서 손볼 데가 끝없이 나왔다.
+     --pitch 는 카드 중심 간격을 카드 폭에 대한 비로 준다. 옆 카드는 작아지므로
+     1 보다 조금 작게 두어야 가운데 쪽 간격이 벌어지지 않는다.
+     양쪽 끝은 배경색으로 덮어 사그라지게 하므로(.deck-wrap::after) 끝 카드가
+     상자 밖으로 걸쳐도 된다 — 그 대신 가운데 카드를 크게 쓴다. */
+  --pitch:1.04;
+  --cw:42vw;
+  position:relative;display:block;
+  /* 아래 여백은 아치로 내려간 옆 카드(translateY)와 그림자까지 담아야 한다.
+     모자라면 overflow-y:hidden 이 그만큼 잘라 직선으로 끊긴다. */
+  padding:26px 0 52px;
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+  scroll-snap-type:x mandatory;scroll-behavior:auto;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.deck::-webkit-scrollbar{display:none}
+.deck:focus-visible{outline:2px solid var(--teal-t);outline-offset:4px;border-radius:12px}
+/* 양쪽 끝을 배경색으로 덮어 카드가 경계 없이 사그라지게 한다.
+   덱 위에 얹혀야 하므로 카드가 올라가는 z-index(최대 3)보다 높아야 한다. */
+/* 좁은 화면일수록 넓게 덮는다. 화면이 좁으면 옆 카드가 화면 끝에 바로 닿아서,
+   덮는 폭이 좁으면 잘린 자리가 그대로 보인다.
+   화면 끝까지 흘리는 음수 마진은 덱이 아니라 이 상자에 준다 — 덱에만 주면
+   덱이 이 상자보다 넓어져서, 삐져나온 24px 이 덮이지 않고 그대로 드러난다. */
+.deck-wrap{
+  position:relative;--fade-solid:4%;--fade-end:26%;
+  /* 화면 끝까지 흘리되 1368px 에서 멈춘다 — 그보다 넓으면 일곱 장까지 서서
+     다섯 장 무대가 흐트러진다. 1368 은 카드 다섯 자리(260×1.04×5)+숨이다. */
+  margin-inline:calc(50% - min(50vw, 684px));
+}
+.deck-wrap::after{
+  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;
+  background:linear-gradient(to right,
+    var(--bg) 0, var(--bg) var(--fade-solid), rgba(23,23,28,0) var(--fade-end),
+    rgba(23,23,28,0) calc(100% - var(--fade-end)),
+    var(--bg) calc(100% - var(--fade-solid)), var(--bg) 100%);
+}
+/* 카드가 상자보다 좁을 때(=JS 없이 다섯 장만 있을 때)만 가운데로 모인다.
+   넘칠 때는 auto 마진이 0으로 풀려서 왼쪽 끝까지 스크롤이 닿는다. */
+.track{display:flex;align-items:flex-end;width:max-content;margin-inline:auto}
+.card{
+  position:relative;flex:none;width:var(--cw);
+  margin:0 calc(var(--cw) * (var(--pitch) - 1) / 2);
+  /* always 를 붙이면 한 번 밀 때 한 장만 넘어간다. 빠르게 튕기면 관성이
+     여러 장을 지나며 화면이 어지러워지고, 그 도중에 되감기가 끼어들면 더 튄다. */
+  scroll-snap-align:center;scroll-snap-stop:always;
+}
+/* 기울기는 이미지에만 건다. 캡션까지 같이 누우면 글자가 일그러진다. */
+.shot{display:block;transform-origin:50% 50%}
+.card img{width:100%;filter:drop-shadow(0 12px 22px rgba(0,0,0,0.55))}
+/* 기기 테두리가 이미지에 이미 그려져 있어 사각형 box-shadow 는 폰 밖으로 삐져나온다.
+   그림자는 실루엣을 따르는 drop-shadow 로, 구간 색 번짐은 뒤에 깔린 --tint 로 낸다. */
+/* 색 번짐은 카드마다 자기 색으로 깔린다. 세로로는 카드 안쪽에 머물게 하고
+   퍼지는 건 blur 에 맡긴다 — 상자 밖으로 나가면 세로 여백을 넘어 잘린다. */
+.card::before{
+  content:"";position:absolute;inset:4% -70% 6%;z-index:-1;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 50%, var(--tint), rgba(0,0,0,0) 72%);
+  opacity:.85;filter:blur(16px);
+}
+/* 가운데 것만 똑바로 서서 밝고, 끝으로 갈수록 기울며 어두워진다.
+   스크롤 위치에 물린 애니메이션이라 JS 없이도 움직이고, 복제된 카드에도
+   그대로 걸린다. 이걸 못 읽는 브라우저에서는 다섯 장이 나란히 선다.
+   transform·filter 를 none 으로 두면 보간이 끊기므로 항등값을 적어 준다. */
+@supports (animation-timeline:view()) {
+  .card,.shot,.card figcaption,.card::before{
+    animation:deckArc linear both;
+    animation-timeline:view(inline);
+    animation-range:cover 0% cover 100%;
+  }
+  /* 카드(=폰+캡션)는 가운데로 올수록 위로 올라오고 맨 앞에 선다.
+     z-index 를 같이 물려야 가운데 카드가 이웃을 덮는다 — 무한 루프라
+     '가운데'가 계속 바뀌므로 nth-child 로는 고정할 수 없다. */
+  @keyframes deckArc{
+    0%   {transform:translateY(11%);z-index:1}
+    50%  {transform:translateY(0);z-index:3}
+    100% {transform:translateY(11%);z-index:1}
+  }
+  /* 다섯 장이 서는 화면에서는 바깥 두 장을 안쪽으로 당긴다.
+     자리 간격(--pitch)은 일정한데 카드는 바깥일수록 작아지고 더 눕기 때문에,
+     당기지 않으면 1-2·4-5 사이만 벌어진다(실측 62px 대 24px).
+     당기는 양 15.6%(카드 폭의)는 그 차이를 그대로 메운 값이다.
+     모바일은 세 장이라 벌어질 짝이 없으므로 당기지 않는다 — 같은 값을 쓰면
+     이웃이 가운데 카드에 붙어버린다. */
+  @media (min-width:720px){
+    .card{animation-name:deckArcWide}
+    @keyframes deckArcWide{
+      0%   {transform:translateX(-20%) translateY(11%);z-index:1}
+      16%  {transform:translateX(-16.4%) translateY(9.5%);z-index:1}
+      32%  {transform:translateX(0) translateY(4.5%);z-index:2}
+      50%  {transform:translateX(0) translateY(0);z-index:3}
+      68%  {transform:translateX(0) translateY(4.5%);z-index:2}
+      84%  {transform:translateX(16.4%) translateY(9.5%);z-index:1}
+      100% {transform:translateX(20%) translateY(11%);z-index:1}
+    }
+  }
+  /* 폰은 가운데에서 정면을 보고 가장 크며, 옆으로 갈수록 안쪽을 향해 눕고
+     작아지고 어두워지다 배경색으로 사그라진다(끝에서 opacity 0).
+     perspective() 를 transform 안에 두는 이유는, 상자에 perspective 를 걸면
+     스크롤 상자·overflow 와 얽혀 3D 좌표가 흔들리기 때문이다.
+     0% 는 상자 오른쪽 끝, 100% 는 왼쪽 끝이다(view() 진행 방향). 바깥쪽
+     모서리가 뒤로 물러나야 안쪽을 향해 눕는 모양이 된다. */
+  .shot{animation-name:deckTilt}
+  @keyframes deckTilt{
+    0%   {opacity:0;   transform:perspective(1000px) rotateY(32deg)  scale(.7);filter:brightness(.3)}
+    16%  {opacity:.62; transform:perspective(1000px) rotateY(26deg)  scale(.78);filter:brightness(.6)}
+    32%  {opacity:.92; transform:perspective(1000px) rotateY(17deg)  scale(.88);filter:brightness(.86)}
+    50%  {opacity:1;   transform:perspective(1000px) rotateY(0deg)   scale(1);  filter:brightness(1)}
+    68%  {opacity:.92; transform:perspective(1000px) rotateY(-17deg) scale(.88);filter:brightness(.86)}
+    84%  {opacity:.62; transform:perspective(1000px) rotateY(-26deg) scale(.78);filter:brightness(.6)}
+    100% {opacity:0;   transform:perspective(1000px) rotateY(-32deg) scale(.7);filter:brightness(.3)}
+  }
+  /* 캡션도 같은 곡선으로 사그라진다. 폰만 사라지고 글자만 남으면 안 된다 */
+  .card figcaption{animation-name:capFade}
+  @keyframes capFade{
+    0%{opacity:0} 14%{opacity:.4} 30%{opacity:.8} 50%{opacity:1}
+    70%{opacity:.8} 86%{opacity:.4} 100%{opacity:0}
+  }
+  /* 번짐 층은 기울지 않고 진하기만 따라간다 */
+  .card::before{animation-name:tintFocus}
+  @keyframes tintFocus{
+    0%{opacity:0} 20%{opacity:.4} 50%{opacity:.85} 80%{opacity:.4} 100%{opacity:0}
+  }
+}
+
+/* 캡션은 접지 않는다. 한 카드만 두 줄이 되면 그 카드의 높이가 달라져
+   폰 밑변이 어긋나기 때문이다("종목 전환"이 320px에서 접혔다).
+   대신 카드 폭을 넘는 만큼은 좌우로 흘려 쓴다 — 옆 캡션이 짧아서 닿지 않는다. */
+.card figcaption{
+  margin:13px 0 0;display:flex;align-items:center;justify-content:center;gap:5px;
+  color:var(--sub);font-size:11.5px;line-height:1.4;white-space:nowrap;
+}
+/* 기록 섹션의 폰. 히어로 카드와 같은 목업이라 기기 테두리가 이미지에 그려져 있다.
+   CSS 로 베젤을 그리지 않는다 — 전에 단색 베젤로 그렸더니 배경보다 어두워서
+   그림자가 묻히고 테두리 선만 남아 잘라 붙인 판때기처럼 보였다.
+   배경이 투명하므로 그림자는 실루엣을 따르는 drop-shadow 로 낸다. */
+.phone{margin:0}
+.phone img{width:100%;filter:drop-shadow(0 24px 44px rgba(0,0,0,0.6))}
+.pdot{width:8px;height:8px;border-radius:999px;flex:none}
+.stage-cap{position:relative;margin:26px auto 0;color:var(--sub);font-size:15px;line-height:1.65;max-width:24em}
+.stage-cap strong{color:var(--text);font-weight:600}
+
+/* ---- features ---- */
+.features{padding-top:96px}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-head h2{font-size:25px}
+.grid3{display:grid;gap:40px}
+.feat .no{margin:0;color:var(--teal-t);font-size:13px;letter-spacing:0.06em;font-variant-numeric:tabular-nums}
+.feat h3{margin-top:10px;font-size:19px}
+.feat p{margin:10px 0 0;color:var(--sub);font-size:15.5px}
+
+/* ---- records proof ---- */
+.proof{padding-top:88px}
+.proof-grid{display:grid;gap:36px;align-items:center}
+.proof h2{font-size:25px}
+.proof .desc{margin:14px 0 0;color:var(--sub);font-size:16px}
+.proof .phone{max-width:396px;margin:0 auto}
+/* 여기엔 아무것도 자르지 않는다. 전에는 글로우가 페이지를 가로로 밀까 봐
+   overflow:hidden 을 걸었는데, 그 상자가 폰의 box-shadow 와 글로우 자신까지
+   잘라서 사각형 경계가 드러났다. 대신 글로우를 제 상자 안에서 투명해지게 만들어
+   (inset:0 + 72%에서 완전 투명) 삐져나갈 일이 없게 했다. */
+.proof-glow{position:relative}
+.proof-glow::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(58% 52% at 50% 48%, rgba(31,179,161,0.20), rgba(31,179,161,0) 72%);
+}
+.proof-glow .phone{position:relative}
+
+/* ---- why ---- */
+.why{background:var(--band);margin-top:96px;padding:72px 0 76px}
+.why .label{color:var(--teal-t);font-size:13px;letter-spacing:0.06em;margin:0 0 20px}
+.why h2{font-size:24px;margin-bottom:26px}
+.why p{margin:0 0 20px;color:#D6D8DC;font-size:16.5px}
+.why .key{
+  margin:30px 0;font-size:20px;line-height:1.6;font-weight:700;color:var(--text);
+  padding-left:18px;border-left:3px solid var(--teal);
+}
+.why .key em{font-style:normal;color:var(--teal-t)}
+.why .last{color:var(--sub);font-size:15px;margin-bottom:0}
+
+/* ---- closing ---- */
+.closing{position:relative;overflow:hidden;text-align:center;padding:92px 0 72px}
+.closing::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(55% 60% at 50% 115%, rgba(31,179,161,0.18), rgba(31,179,161,0) 70%);
+}
+.closing .wrap{position:relative}
+.closing h2{font-size:24px}
+.closing .fine{margin-top:14px}
+
+/* ---- footer ---- */
+footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--dim);font-size:13.5px}
+.flinks{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 16px;padding:0;list-style:none}
+footer p{margin:0 0 5px}
+
+/* ---- live activity · share card ---- */
+.steps{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;color:var(--sub);font-size:15.5px;line-height:1.6;transition:color .35s ease}
+.steps li b{flex:none;width:22px;height:22px;margin-top:2px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:600;color:var(--dim);transition:background .35s ease,border-color .35s ease,color .35s ease}
+.steps li.on{color:var(--text)}
+.steps li.on b{background:var(--teal);border-color:var(--teal);color:#0B1B18}
+.mock-glow{position:relative}
+.mock-glow .glow{position:absolute;inset:-8% -22%;pointer-events:none;transition:opacity .6s ease}
+.glow-w{background:radial-gradient(50% 50% at 50% 50%, rgba(211,47,62,0.24), rgba(211,47,62,0) 70%)}
+.glow-r{background:radial-gradient(50% 50% at 50% 50%, rgba(18,137,124,0.28), rgba(18,137,124,0) 70%);opacity:0}
+.share-glow::before{content:"";position:absolute;inset:-8% -22%;pointer-events:none;
+  background:radial-gradient(40% 40% at 35% 40%, rgba(211,47,62,0.18), rgba(211,47,62,0) 70%),radial-gradient(45% 45% at 65% 62%, rgba(18,137,124,0.22), rgba(18,137,124,0) 70%)}
+.mock{position:relative;max-width:330px;margin:0 auto;padding:7px;border-radius:38px;background:#0C0C10;border:1px solid rgba(255,255,255,0.14);box-shadow:0 24px 60px rgba(0,0,0,0.55)}
+.proof .mock{max-width:330px}
+.mock .screen{position:relative;aspect-ratio:393/852;border-radius:31px;overflow:hidden;background:#0B0B0E;color:#FFFFFF;line-height:normal}
+.mock .ui{position:absolute;left:0;top:0;width:393px;height:852px;transform:scale(var(--k,.8));transform-origin:0 0}
+.mock .sbar{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:6px 34px 0 50px;font-size:16.5px;font-weight:650}
+.scard{position:absolute;left:16.5px;top:40px;width:360px;height:640px;border-radius:20px;overflow:hidden;transform-origin:50% 50%}
+.scard img,.mock .shead img{max-width:none;border-radius:0}
+.scard img{width:360px;height:640px}
+.sdot{display:block;width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);transition:width .3s ease,background .3s ease}
+.sdot.on{width:18px;background:#F7F7F8}
+.ssheet{position:absolute;left:0;right:0;top:404px;height:448px;border-radius:30px 30px 0 0;background:#1F1F24;box-shadow:0 -20px 50px rgba(0,0,0,.45);transform:translateY(470px);z-index:20;padding:0 18px;color:#F7F7F8}
+.shead{display:flex;align-items:center;gap:12px;padding:18px 2px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.tgt{display:flex;flex-direction:column;align-items:center;gap:8px;width:72px;font-size:11.5px;font-weight:600;color:#C9CBD0}
+.tgt span{width:62px;height:62px;border-radius:17px;background:rgba(255,255,255,.1);display:grid;place-items:center}
+.act{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.07);font-size:16px;font-weight:600}
+.act:last-child{border-bottom:0}
+/* 좁은 화면에선 목업 뒤 번짐을 단 안쪽에 둔다 — 좌우로 22% 넘치면 가로 스크롤이 생긴다 */
+@media (max-width:719px){
+  .mock-glow .glow,.share-glow::before{inset:-8% 0}
+}
+@media (min-width:720px){
+  .feat-share .proof-grid{grid-template-columns:0.9fr 1fr}
+
+@media (min-width:720px){
+  .hero{padding-top:88px}
+  h1{font-size:46px}
+  .lead{font-size:18px}
+  .stage{margin-top:52px}
+  /* 넓은 화면에서는 다섯 장이 걸치도록 카드를 조금 작게(화면의 24%) 잡는다 */
+  /* 다섯 장이 걸치도록 카드를 화면의 19% 로 잡는다(가운데 폰이 240px 안팎).
+     덮는 폭도 좁게 — 넓게 덮으면 끝의 두 장이 통째로 지워져 세 장만 보인다. */
+  .deck{--cw:min(19vw, 260px);padding:36px 0 72px}
+  .deck-wrap{--fade-solid:1.5%;--fade-end:13%}
+  .card figcaption{font-size:13.5px;margin-top:18px;gap:7px}
+  .features{padding-top:128px}
+  .sec-head h2{font-size:30px}
+  .grid3{grid-template-columns:1fr 1fr 1fr;gap:36px}
+  .proof{padding-top:120px}
+  .proof-grid{grid-template-columns:1fr 0.9fr;gap:56px}
+  .proof h2{font-size:28px}
+  .why{margin-top:128px;padding:92px 0}
+  .why .key{font-size:22px}
+  .closing{padding:120px 0 88px}
+  .closing h2{font-size:30px}
+}
+
+/* ---- 스크롤 등장 (JS·모션 허용일 때만) ---- */
+.anim .rv{opacity:0;transform:translateY(18px);
+  transition:opacity .72s cubic-bezier(.16,1,.3,1),transform .72s cubic-bezier(.16,1,.3,1)}
+.anim .rv.in{opacity:1;transform:none}
+/* 덱 카드는 transform 으로 부채꼴을 만들어 두었으므로 등장에는 opacity 만 쓴다.
+   .rv 처럼 transform 을 건드리면 부채꼴이 풀린다. */
+.anim .deck .card{opacity:0;transition:opacity .8s cubic-bezier(.16,1,.3,1)}
+.anim .deck .card.in{opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .anim .rv{opacity:1;transform:none;transition:none}
+  .anim .deck .card{opacity:1;transition:none}
+  /* 스크롤에 물린 기울기·확대도 움직임이다. 겹치지 않는 배치라서 애니메이션을
+     끄면 다섯 장이 그냥 나란히 선다 — 깨지는 데가 없다. */
+  .card,.shot,.card figcaption,.card::before{animation:none}
+}
+</style>
+<script>
+if ('IntersectionObserver' in window &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches)
+  document.documentElement.className += ' anim';
+</script>
 </head>
-<body style="background:#17171C"></body>
-</html>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img class="lockup" src="./lockup.png" alt="intava" width="1288" height="296">
+    <p class="badge" style="margin-bottom:0"><span class="bd"></span>핵심 타이머 기능 무료</p>
+    <h1>폰은 내려놓고,<br>운동에 집중하세요.</h1>
+    <p class="lead">운동 시간부터 세트 사이 휴식까지, 인타바가 알아서 알려드려요. 타이머를 보지 않아도 계획한 운동을 이어갈 수 있어요.</p>
+    <div><a class="cta" href="https://apps.apple.com/kr/app/id6799622371">App Store에서 무료로 받기</a></div>
+    <p class="fine">iOS용 · 로그인 없이 시작 · 한국어 외 3개 언어 지원</p>
+
+    <div class="stage">
+      <div class="deck-wrap">
+      <div class="deck" tabindex="0" role="group" aria-label="구간마다 색이 바뀌는 화면 다섯 장 — 옆으로 밀면 돌아갑니다">
+      <div class="track">
+        <figure class="card" style="--tint:var(--warmup)">
+          <span class="shot"><img src="./shot-warmup.webp" alt="웜업 구간 — 화면 전체가 주황" width="620" height="1222"></span>
+          <figcaption><span class="pdot" style="background:var(--warmup)"></span>웜업</figcaption>
+        </figure>
+        <figure class="card" style="--tint:var(--work)">
+          <span class="shot"><img src="./shot-work.webp" alt="운동 구간 — 화면 전체가 빨강" width="620" height="1222"></span>
+          <figcaption><span class="pdot" style="background:var(--work)"></span>운동</figcaption>
+        </figure>
+        <figure class="card" style="--tint:var(--rest)">
+          <span class="shot"><img src="./shot-rest.webp" alt="휴식 구간 — 같은 화면이 청록으로 바뀐다" width="620" height="1222"></span>
+          <figcaption><span class="pdot" style="background:var(--rest)"></span>휴식</figcaption>
+        </figure>
+        <figure class="card" style="--tint:var(--switch)">
+          <span class="shot"><img src="./shot-switch.webp" alt="종목 전환 구간 — 화면 전체가 파랑" width="620" height="1222"></span>
+          <figcaption><span class="pdot" style="background:var(--switch)"></span>종목 전환</figcaption>
+        </figure>
+        <figure class="card" style="--tint:var(--cool)">
+          <span class="shot"><img src="./shot-cooldown.webp" alt="쿨다운 구간 — 화면 전체가 남청색" width="620" height="1222"></span>
+          <figcaption><span class="pdot" style="background:var(--cool)"></span>쿨다운</figcaption>
+        </figure>
+      </div>
+      </div>
+      </div>
+      <p class="stage-cap">운동에서 휴식으로 넘어가면 <strong>화면 색도 함께 바뀌어요.</strong><br>화면을 보지 않을 땐 소리와 진동이 알려줘요.</p>
+    </div>
+  </div>
+</header>
+
+<section class="features wrap">
+  <div class="sec-head">
+    <h2>폰은 주머니에 있어도.</h2>
+  </div>
+  <div class="grid3">
+    <article class="feat">
+      <p class="no">01</p>
+      <h3>다음 구간은 소리로.</h3>
+      <p>화면에선 색으로, 주머니에선 소리와 진동으로 구간을 알려줘요. 앱을 완전히 종료해도 알림은 울려요.</p>
+    </article>
+    <article class="feat">
+      <p class="no">02</p>
+      <h3>알림이 울려도, 음악은 그대로.</h3>
+      <p>기본 설정에서는 알림이 울려도 듣던 음악이 멈추거나 작아지지 않아요. 음악과 구분해 들을 수 있도록 알림음을 따로 만들었어요. 알림음이 더 또렷했으면 할 땐, 설정에서 알림음이 나오는 동안만 음악을 잠깐 줄일 수도 있어요.</p>
+    </article>
+    <article class="feat">
+      <p class="no">03</p>
+      <h3>운동을 마치면 기록도 끝.</h3>
+      <p>운동을 마치면 총 시간과 실제로 운동한 시간, 완료한 세트가 달력에 자동으로 저장돼요. 따로 입력하거나 저장 버튼을 누를 필요 없어요. 로그인하면 다른 기기와도 동기화할 수 있어요.</p>
+    </article>
+  </div>
+</section>
+
+<section class="proof feat-rest wrap" id="rest" aria-labelledby="restTitle">
+  <div class="proof-grid">
+    <div>
+      <h2 id="restTitle">세트 사이 휴식,<br>이제 감으로 쉬지 마세요.</h2>
+      <p class="desc">30초든 2분이든, 정해 둔 휴식 시간이 끝나면 인타바가 알려드려요. 세트 사이와 종목 사이의 휴식을 알아서 재 주니, 매번 스톱워치를 다시 맞출 필요가 없어요.</p>
+      <p class="desc">운동 목표에 맞게 정한 휴식 시간을 매 세트 같은 길이로 지킬 수 있어요.</p>
+    </div>
+    <div class="plan" role="img" aria-label="벤치프레스 4세트 루틴. 운동 40초와 세트 휴식 1분 30초가 번갈아 자동으로 이어지고, 마지막 세트 뒤에는 다음 종목까지 2분 휴식이 이어지는 모습">
+      <p class="plan-h"><span>벤치프레스</span><span class="plan-m">40초 운동 · 1분 30초 휴식 · 4세트</span></p>
+      <ol class="plan-list" aria-hidden="true">
+        <li class="pw"><span class="pl">1세트 운동</span><i style="--w:31%"></i><span class="pt">0:40</span></li>
+        <li class="pr"><span class="pl">세트 휴식</span><i style="--w:69%"></i><span class="pt">1:30</span></li>
+        <li class="pw"><span class="pl">2세트 운동</span><i style="--w:31%"></i><span class="pt">0:40</span></li>
+        <li class="pr"><span class="pl">세트 휴식</span><i style="--w:69%"></i><span class="pt">1:30</span></li>
+        <li class="pw pf"><span class="pl">3 · 4세트</span><i style="--w:31%"></i><span class="pt">…</span></li>
+        <li class="pr"><span class="pl">종목 휴식</span><i style="--w:92%"></i><span class="pt">2:00</span></li>
+        <li class="pn"><span class="pl">다음 종목 · 랫풀다운</span></li>
+      </ol>
+      <p class="plan-f">구간이 바뀔 때마다 소리와 진동으로 알려줘요</p>
+    </div>
+  </div>
+</section>
+
+<section class="proof feat-live wrap" id="live" aria-labelledby="liveTitle">
+  <div class="proof-grid">
+    <div>
+      <h2 id="liveTitle">앱을 열지 않아도.<br>한눈에.</h2>
+      <p class="desc">남은 시간은 잠금 화면과 다이내믹 아일랜드에서 확인하세요. 세트 사이마다 앱으로 돌아갈 필요 없어요. 다이내믹 아일랜드는 이를 지원하는 iPhone에서 보여요.</p>
+      <ol class="steps" id="liveSteps">
+        <li><b>1</b><span>폰을 잠그면 잠금 화면 카드에서 타이머가 이어져요.</span></li>
+        <li><b>2</b><span>운동 구간이 끝나면 휴식으로 넘어가요. 카드도 청록색으로 바뀌어 쉴 때를 알려줘요.</span></li>
+        <li><b>3</b><span>잠금을 풀면 다이내믹 아일랜드에 링과 남은 시간이 보여요. 다른 앱과 함께 표시될 땐 링만 남아요.</span></li>
+        <li><b>4</b><span>다이내믹 아일랜드를 길게 누르면 잠금 화면에서 보던 카드 모양으로 펼쳐져요.</span></li>
+      </ol>
+    </div>
+    <div class="mock-glow">
+      <i class="glow glow-w" id="lvGlowW" aria-hidden="true"></i><i class="glow glow-r" id="lvGlowR" aria-hidden="true"></i>
+      <figure class="phone mock" role="img" aria-label="잠금화면 라이브 액티비티 카드에서 운동 시간이 줄어들다 휴식으로 넘어가며 청록으로 바뀌고, 잠금을 풀면 다이내믹 아일랜드에 같은 타이머가 이어지는 모습">
+        <div class="screen"><div class="ui" id="lvUi">
+          <div style="position:absolute;inset:-40px;background:url('./lock.webp') center/cover;filter:blur(24px) brightness(.36) saturate(.5)"></div>
+          <div style="position:absolute;top:118px;left:30px;right:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:34px 24px"><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i><i style="display:block;aspect-ratio:1;border-radius:17px;background:rgba(255,255,255,.1)"></i></div>
+          <div style="position:absolute;left:14px;right:14px;bottom:18px;height:94px;border-radius:36px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-around;padding:0 12px"><i style="display:block;width:62px;height:62px;border-radius:17px;background:rgba(255,255,255,.12)"></i><i style="display:block;width:62px;height:62px;border-radius:17px;background:rgba(255,255,255,.12)"></i><i style="display:block;width:62px;height:62px;border-radius:17px;background:rgba(255,255,255,.12)"></i><i style="display:block;width:62px;height:62px;border-radius:17px;background:rgba(255,255,255,.12)"></i></div>
+          <div id="lvHomeBar" class="sbar" style="opacity:0"><span>6:42</span><span style="width:25px;height:12px;border-radius:4px;border:1.5px solid rgba(255,255,255,.8);padding:1.5px;display:flex"><b style="flex:1;border-radius:2px;background:#FFFFFF"></b></span></div>
+          <div id="lvLockW" style="position:absolute;inset:0">
+            <div id="lvLock" style="position:absolute;inset:0;background:url('./lock.webp') center/cover;opacity:0"></div>
+            <div id="laCard" style="position:absolute;top:446px;left:12px;width:369px;border-radius:28px;padding:18px 20px 16px;opacity:0;background:radial-gradient(circle at 46px 46px,rgba(255,77,94,.3) 0%,rgba(255,77,94,.1) 70px,rgba(255,77,94,0) 230px),#000000;box-shadow:0 0 0 1px rgba(255,255,255,.06)">
+          <div style="display:flex;align-items:center;gap:14px">
+            <svg width="52" height="52" viewBox="0 0 52 52" style="flex:none;transform:scaleX(-1) rotate(-90deg)"><circle class="lc-trk" cx="26" cy="26" r="21" fill="none" stroke="rgba(211,47,62,.34)" stroke-width="6"/><circle class="lc-arc" cx="26" cy="26" r="21" fill="none" stroke="#FF4D5E" stroke-width="6" stroke-linecap="round" stroke-dasharray="131.9" stroke-dashoffset="105"/></svg>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span class="lc-lbl" style="font-size:12px;font-weight:750;letter-spacing:.16em;color:#FF4D5E">운동</span><span style="font-size:16.5px;font-weight:720;letter-spacing:-.02em">스쿼트</span><span style="font-size:12.3px;font-weight:600;color:rgba(255,255,255,.6)">1 / 4 세트 · 1 / 3 라운드</span></div>
+            <span class="lc-time" style="flex:none;font-size:34.5px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#FF4D5E">0:08</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:15px"><div style="flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden"><i class="lc-bar" style="display:block;width:23%;height:100%;border-radius:3px;background:#FF4D5E"></i></div><span class="lc-seg" style="flex:none;font-size:12px;font-weight:650;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums">3 / 12 구간</span></div>
+            </div>
+          </div>
+          <div id="lvApp" style="position:absolute;inset:0;background:radial-gradient(120% 70% at 18% -8%,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 58%),linear-gradient(168deg,#DD5D68 0%,#D32F3E 52%,#98222D 100%)">
+            <div class="sbar"><span>6:41</span><span style="width:25px;height:12px;border-radius:4px;border:1.5px solid rgba(255,255,255,.8);padding:1.5px;display:flex"><b style="flex:1;border-radius:2px;background:#FFFFFF"></b></span></div>
+            <div style="position:absolute;top:88px;left:24px;right:24px;display:flex;align-items:center;justify-content:space-between">
+              <span style="width:47px;height:47px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center"><svg width="17" height="17" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+              <span style="font-size:15.5px;font-weight:600;opacity:.82">하체 집중</span>
+              <span style="width:47px;height:47px;border-radius:16px;background:rgba(255,255,255,.18);display:grid;place-items:center"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M13.5 3.5l3 3L7 16H4v-3z" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/></svg></span>
+            </div>
+            <div style="position:absolute;top:224px;left:44.5px;width:304px;height:304px">
+              <div style="position:absolute;inset:15px;border-radius:50%;background:linear-gradient(168deg,rgba(255,255,255,.2),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.18)"></div>
+              <svg width="304" height="304" viewBox="0 0 304 304" style="position:absolute;inset:0;transform:rotate(-90deg)"><circle cx="152" cy="152" r="145" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="14"/><circle id="apArc" cx="152" cy="152" r="145" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" stroke-dasharray="182 911" stroke-dashoffset="-729"/></svg>
+              <div style="position:absolute;top:84px;left:30px;right:30px;text-align:center;font-size:21px;font-weight:750">스쿼트 · 운동</div>
+              <div id="apClock" style="position:absolute;inset:0;display:grid;place-items:center;font-size:72px;font-weight:800;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1">0:08</div>
+              <div style="position:absolute;bottom:86px;left:26px;right:26px;text-align:center;font-size:15px;font-weight:600;opacity:.86">1 / 4 세트 · 1 / 3 라운드</div>
+            </div>
+          </div>
+          <div id="lvOff" style="position:absolute;inset:0;background:#000000;opacity:0"></div>
+          <i style="position:absolute;left:50%;top:12px;width:124px;height:36px;margin-left:-62px;border-radius:18px;background:#000000"></i>
+          <div id="diBox" style="position:absolute;top:12px;left:50%;width:124px;height:36px;border-radius:18px;background:#000000;transform:translateX(-50%);overflow:hidden;opacity:0">
+            <div id="diC" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 12px"><svg width="22" height="22" viewBox="0 0 22 22" style="transform:rotate(-90deg)"><circle class="di-trk" cx="11" cy="11" r="8.6" fill="none" stroke="rgba(211,47,62,.3)" stroke-width="3.2"/><circle class="di-arc" cx="11" cy="11" r="8.6" fill="none" stroke="#FF4D5E" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="54" stroke-dashoffset="43"/></svg><span id="diTime" style="font-size:15.5px;font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#FF4D5E">0:08</span></div>
+            <div id="diM" style="position:absolute;inset:0;display:flex;align-items:center;padding:0 14px;opacity:0"><span style="font-size:13px;font-weight:650;color:rgba(255,255,255,.62)">♫</span></div>
+            <div id="diE" style="position:absolute;top:0;left:50%;width:369px;margin-left:-184.5px;padding:18px 20px 16px;opacity:0">
+          <div style="display:flex;align-items:center;gap:14px">
+            <svg width="52" height="52" viewBox="0 0 52 52" style="flex:none;transform:scaleX(-1) rotate(-90deg)"><circle class="lc-trk" cx="26" cy="26" r="21" fill="none" stroke="rgba(211,47,62,.34)" stroke-width="6"/><circle class="lc-arc" cx="26" cy="26" r="21" fill="none" stroke="#FF4D5E" stroke-width="6" stroke-linecap="round" stroke-dasharray="131.9" stroke-dashoffset="105"/></svg>
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span class="lc-lbl" style="font-size:12px;font-weight:750;letter-spacing:.16em;color:#FF4D5E">운동</span><span style="font-size:16.5px;font-weight:720;letter-spacing:-.02em">스쿼트</span><span style="font-size:12.3px;font-weight:600;color:rgba(255,255,255,.6)">1 / 4 세트 · 1 / 3 라운드</span></div>
+            <span class="lc-time" style="flex:none;font-size:34.5px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:#FF4D5E">0:08</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:15px"><div style="flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.16);overflow:hidden"><i class="lc-bar" style="display:block;width:23%;height:100%;border-radius:3px;background:#FF4D5E"></i></div><span class="lc-seg" style="flex:none;font-size:12px;font-weight:650;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums">3 / 12 구간</span></div>
+            </div>
+          </div>
+          <div id="diMin" style="position:absolute;top:12px;left:calc(50% + 82px);width:36px;height:36px;border-radius:50%;background:#000000;display:grid;place-items:center;opacity:0;transform:scale(0)"><svg width="22" height="22" viewBox="0 0 22 22" style="transform:rotate(-90deg)"><circle class="di-trk" cx="11" cy="11" r="8.6" fill="none" stroke="rgba(211,47,62,.3)" stroke-width="3.2"/><circle class="di-arc" cx="11" cy="11" r="8.6" fill="none" stroke="#FF4D5E" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="54" stroke-dashoffset="43"/></svg></div>
+        </div></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<section class="proof wrap">
+  <div class="proof-grid">
+    <div>
+      <h2>오늘도 운동한 날.<br>달력에 남겨두었어요.</h2>
+      <p class="desc">총 시간과 실제로 운동한 시간, 완료한 세트까지 자동으로 기록돼요. 달력에는 운동한 날마다 청록색이 짙고 옅게 남아, 한 달의 운동을 돌아보기 좋아요.</p>
+    </div>
+    <div class="proof-glow">
+      <figure class="phone">
+        <img src="./shot-records.webp" alt="운동 기록 — 월 캘린더에 운동한 날이 청록색 농도로 칠해져 있다" width="620" height="1222" loading="lazy">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="proof feat-share wrap" id="share" aria-labelledby="shareTitle">
+  <div class="proof-grid">
+    <div class="share-text">
+      <h2 id="shareTitle">오늘 해낸 운동.<br>한 장에 담아.</h2>
+      <p class="desc">운동과 휴식 시간, 세트·라운드·종목 수를 카드 한 장에 담아요. 마지막에 고른 디자인은 다음에도 먼저 보여줘요.</p>
+      <ol class="steps" id="shareSteps">
+        <li><b>1</b><span>운동을 마친 화면에서 공유 카드를 열어보세요. 운동 기록에서 지난 운동을 골라도 돼요.</span></li>
+        <li><b>2</b><span>1080×1920 크기의 카드 다섯 가지를 옆으로 넘겨 골라보세요. 사진형 두 가지에는 앨범 사진이나 직접 찍은 사진을 넣을 수 있어요.</span></li>
+        <li><b>3</b><span>마음에 드는 카드를 골랐다면 공유하기를 누르세요. iOS 공유 시트에서 사진 앱에 저장하거나 다른 앱으로 보낼 수 있어요.</span></li>
+      </ol>
+    </div>
+    <div class="mock-glow share-glow">
+      <figure class="phone mock" role="img" aria-label="공유 카드 화면. 스토리 크기 카드 다섯 장을 옆으로 넘겨 고르고, 고른 카드를 iOS 공유 시트로 저장하거나 보내는 모습">
+        <div class="screen" style="background:#0A0A0D"><div class="ui" id="shUi">
+          <div class="sbar" style="z-index:30"><span>7:42</span><span style="width:25px;height:12px;border-radius:4px;border:1.5px solid rgba(255,255,255,.8);padding:1.5px;display:flex"><b style="flex:1;border-radius:2px;background:#FFFFFF"></b></span></div>
+          <i style="position:absolute;left:50%;top:13px;width:124px;height:36px;margin-left:-62px;border-radius:18px;background:#000000;z-index:31"></i>
+          <div id="shChrome" style="position:absolute;inset:0">
+            <div style="position:absolute;top:54px;left:0;right:0;height:44px;display:grid;place-items:center;font-size:16px;font-weight:700;letter-spacing:-.02em">공유 카드</div>
+            <div style="position:absolute;top:632px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:12px">
+              <span id="shName" style="font-size:15px;font-weight:700;letter-spacing:-.02em">기본 · 종목 목록</span>
+              <div style="display:flex;align-items:center;gap:6px"><i class="sdot"></i><i class="sdot"></i><i class="sdot"></i><i class="sdot"></i><i class="sdot"></i></div>
+            </div>
+            <div style="position:absolute;left:0;right:0;bottom:0;padding:16px 24px 30px;display:flex;gap:10px">
+              <div style="flex:1;height:56px;border-radius:18px;display:grid;place-items:center;font-size:16px;font-weight:700;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12)">닫기</div>
+              <div style="flex:1.6;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:16px;font-weight:750;background:#F7F7F8;color:#0A0A0D"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#0A0A0D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v6a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18v-6"/></svg>공유하기</div>
+            </div>
+          </div>
+          <div class="scard"><img src="./card-base.webp" alt="기본 카드 — 종목별 시간 목록" width="360" height="640" loading="lazy"></div><div class="scard"><img src="./card-photo-stack.webp" alt="사진 카드 — 사진 위에 총 시간과 운동·휴식·세트 숫자" width="360" height="640" loading="lazy"></div><div class="scard"><img src="./card-photo-strip.webp" alt="사진 카드 — 사진 위에 운동·휴식 비율 막대" width="360" height="640" loading="lazy"></div><div class="scard"><img src="./card-ring.webp" alt="링 히어로 카드 — 큰 링 안에 총 시간" width="360" height="640" loading="lazy"></div><div class="scard"><img src="./card-poster.webp" alt="타이포 포스터 카드 — 큰 숫자로 총 시간" width="360" height="640" loading="lazy"></div>
+          <div id="shDim" style="position:absolute;inset:0;background:#000000;opacity:0;z-index:15"></div>
+          <div id="shSheet" class="ssheet">
+            <div class="shead">
+              <div style="width:34px;height:60px;flex:none;border-radius:6px;overflow:hidden"><img src="./card-poster.webp" alt="" width="34" height="60" style="width:34px;height:60px"></div>
+              <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;line-height:1.3"><span style="font-size:15.5px;font-weight:700">인타바 공유 카드</span><span style="font-size:12.5px;font-weight:500;color:#9A9EA6">1080 × 1920 이미지</span></div>
+              <span style="width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none"><svg width="11" height="11" viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="#B5B8BE" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+            </div>
+            <div style="display:flex;justify-content:space-between;padding:20px 4px 22px"><div class="tgt"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F7F7F8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.3 16.5a8 8 0 1 1 11.4 0"/><path d="M8.8 14a4.5 4.5 0 1 1 6.4 0"/><path d="M12 13.5L9.5 20h5z"/></svg></span>AirDrop</div><div class="tgt"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F7F7F8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c4.7 0 8.5 3 8.5 6.8s-3.8 6.7-8.5 6.7c-.9 0-1.8-.1-2.6-.3L5 19l1-3.4C4.4 14.4 3.5 12.7 3.5 10.8 3.5 7 7.3 4 12 4z"/></svg></span>메시지</div><div class="tgt"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#F7F7F8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7l7.5 6 7.5-6"/></svg></span>메일</div><div class="tgt"><span><svg width="28" height="28" viewBox="0 0 24 24" fill="#F7F7F8"><circle cx="6" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="18" cy="12" r="1.8"/></svg></span>더 보기</div></div>
+            <div style="border-radius:14px;background:rgba(255,255,255,.07);overflow:hidden"><div class="act">이미지 저장<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F7F7F8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19h14"/></svg></div><div class="act">복사<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F7F7F8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg></div><div class="act">파일에 저장<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F7F7F8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.5A2 2 0 0 1 5.5 5.5h4l2 2.2h7a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/></svg></div></div>
+          </div>
+        </div></div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<section class="why">
+  <div class="wrap narrow">
+    <p class="label">왜 만들었나</p>
+    <h2>제가 쓰려고 만들었습니다.</h2>
+    <p>운동할 때마다 타이머를 확인하는 게 번거로웠어요. 세트가 끝나면 휴식 시간을 맞추고, 얼마나 남았는지 들여다보고, 다시 운동을 시작하는 일이 계속 반복됐죠. 쓰던 타이머가 구독제로 바뀐 것도 직접 만들게 된 계기였어요.</p>
+    <p>운동 시간과 휴식 시간을 미리 정해 두면, 운동 중에는 폰을 내려놓아도 돼요. 다음 세트가 시작될 때 인타바가 알려주니까요.</p>
+    <p class="key">운동에 필요한 핵심 타이머 기능은 누구나 <em>무료</em>로 쓸 수 있게 지켜 갈게요.</p>
+    <p class="last">인타바는 제가 매일 쓰는 앱이기도 해요. 앞으로도 운동에 집중하는 경험을 가장 먼저 생각하며 만들어 갈게요.</p>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <h2>다음 세트까지.<br>잠깐 숨 돌리세요.</h2>
+    <div><a class="cta" href="https://apps.apple.com/kr/app/id6799622371">App Store에서 무료로 받기</a></div>
+    <p class="fine">핵심 타이머 기능 무료. 로그인 없이 바로 시작할 수 있어요.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <ul class="flinks">
+      <li><a href="./support.html">도움말 · 자주 묻는 질문</a></li>
+      <li><a href="./privacy.html">개인정보 처리방침</a></li>
+      <li><a href="mailto:chltjdnjs529@gmail.com">개발자에게 문의</a></li>
+    </ul>
+    <p>한국어 · 영어 · 일본어 · 중국어, 4개 언어 지원</p>
+    <p>© 2026 Seowon Choi</p>
+  </div>
+</footer>
+
+
+
+
+<script>
+/* 화면에 들어오면 한 번만 올라오며 나타난다.
+   JS·IO가 없거나 모션을 줄이는 설정이면 .anim 이 안 붙어 전부 그냥 보인다. */
+(function () {
+  if (!document.documentElement.classList.contains('anim')) return;
+
+  var GROUPS = [
+    ['.hero .lockup, .hero .badge, .hero h1, .hero .lead, .hero .cta, .hero .fine', 70],
+    ['.deck .card', 110],
+    ['.stage-cap', 0],
+    ['.sec-head', 0],
+    ['.grid3 > *', 90],
+    ['.proof-grid > *', 110],
+    ['.why .label, .why h2, .why p', 55],
+    ['.closing h2, .closing .cta, .closing .fine', 70],
+    ['footer .wrap > *', 50]
+  ];
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+  GROUPS.forEach(function (g) {
+    var els = document.querySelectorAll(g[0]);
+    Array.prototype.forEach.call(els, function (el, i) {
+      // 덱 카드는 부채꼴 transform 을 지키느라 자기 전용 전환을 쓴다
+      if (!el.matches('.deck .card')) el.classList.add('rv');
+      if (g[1]) el.style.transitionDelay = (i * g[1]) + 'ms';
+      io.observe(el);
+    });
+  });
+})();
+
+/* 카드 리스트를 무한히 돌린다.
+   한 벌(다섯 장)을 앞뒤로 복제해 세 벌로 만들고, 가운데 벌에서 시작한다.
+   끝 벌에 닿으면 스크롤 위치를 한 벌만큼 옮긴다 — 그림은 같은 자리라 티가 안 난다.
+   JS 가 없으면 복제가 없어 다섯 장이 그냥 나란히 선다(내용은 그대로 다 보인다). */
+(function () {
+  var deck = document.querySelector('.deck');
+  var track = deck && deck.querySelector('.track');
+  if (!track) return;
+
+  var originals = Array.prototype.slice.call(track.children);
+  if (!originals.length) return;
+
+  function cloneSet(where) {
+    var frag = document.createDocumentFragment();
+    originals.forEach(function (card) {
+      var c = card.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');       // 낭독기가 다섯 구간을 세 번 읽지 않게
+      Array.prototype.forEach.call(c.querySelectorAll('img'), function (img) {
+        img.setAttribute('alt', '');
+      });
+      // 등장 애니메이션은 원본만 관찰한다. 복제는 처음에 화면 밖에 있으니
+      // 바로 보이는 상태로 둔다(이걸 안 하면 영영 opacity 0 으로 남는다).
+      c.classList.add('in');
+      frag.appendChild(c);
+    });
+    if (where === 'before') track.insertBefore(frag, track.firstChild);
+    else track.appendChild(frag);
+  }
+  cloneSet('before');
+  cloneSet('after');
+
+  var setW = 0, jumping = false;
+
+  function measure() {
+    // 한 벌의 폭 = 전체 폭 / 3. 카드 폭이 vw 에 물려 있어 창 크기가 바뀌면 다시 잰다
+    setW = track.getBoundingClientRect().width / 3;
+    deck.scrollLeft = setW;
+  }
+  measure();
+
+  /* 되감는 지점을 한 벌의 ±반 폭으로 잡는다. 처음엔 두 벌째 시작(=setW*2)에서
+     되감으려 했는데, 스크롤이 닿는 최대치가 track − 상자폭이라 그 지점까지 가지
+     못해 영영 안 돌았다. 0.5~1.5벌 사이면 항상 범위 안이다.
+
+     되감기는 스크롤이 멎은 뒤에 한다. 관성이나 스냅이 움직이는 중에 위치를
+     옮기면 그 애니메이션이 끊겨 화면이 튄다(빠르게 튕길 때 특히). */
+  function wrap() {
+    if (!setW) return;
+    deck.style.scrollSnapType = ''; // 어떤 길로 끊겼든, 멎고 나면 스냅은 돌아와 있어야 한다
+
+    // 창 크기가 바뀌면 카드 폭(vw 에 물려 있다)도 바뀐다. resize 이벤트를 놓쳐도
+    // 되감기가 어긋나지 않게, 멎을 때마다 한 벌 폭을 다시 확인한다.
+    var now = track.getBoundingClientRect().width / 3;
+    if (Math.abs(now - setW) > 1) { setW = now; }
+    var x = deck.scrollLeft;
+    if (x > setW * 1.5)      { jumping = true; deck.scrollLeft = x - setW; jumping = false; }
+    else if (x < setW * 0.5) { jumping = true; deck.scrollLeft = x + setW; jumping = false; }
+  }
+
+  var settle;
+  deck.addEventListener('scroll', function () {
+    if (jumping) return;
+    clearTimeout(settle);
+    plan(); // 자동 넘김도 여기서 미뤄진다 — 마지막 움직임 기준 2초 뒤
+    // 트랙 끝에 닿기 직전이면 기다리지 않는다(길게 끌었을 때 막히지 않게)
+    var x = deck.scrollLeft;
+    if (x > setW * 2.1 || x < setW * 0.15) wrap();
+    else settle = setTimeout(wrap, 140);
+  }, { passive: true });
+
+  var t;
+  addEventListener('resize', function () { clearTimeout(t); t = setTimeout(measure, 150); });
+
+  /* 2초마다 한 장씩 자동으로 넘긴다.
+
+     자동이 손을 이기면 안 된다 — 손가락이 닿아 있는 동안은 쉬고, 어떤 스크롤이든
+     (손이든 자동이든) 완전히 멎고 나서 2초 뒤에 다음 장으로 간다. 다음 판 예약은
+     아래 scroll 리스너가 한다: 움직이는 동안 계속 미뤄지다가 마지막 이벤트 기준
+     2초 뒤에 넘어가므로, 체인이 따로 없어도 이어진다.
+
+     모션 줄이기에서는 아예 돌리지 않는다. 탭이 뒤로 가 있거나 덱이 화면 밖이면
+     그 판은 건너뛰고 다음 기회를 다시 잡는다 — 백그라운드에서 쌓였다가 돌아오는
+     순간 몰아서 넘어가는 것을 막는다. */
+  var auto, held = false, glide = 0;
+  var still = matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* 손으로 미는 것과 달리 자동은 서두를 이유가 없다 — 브라우저의 smooth 는
+     0.3초쯤에 휙 끝나서, 850ms 완급(easeInOutCubic)으로 직접 끈다.
+     끄는 동안 손이 닿거나(pointerdown→held) 휠이 돌면 즉시 놓는다.
+     한 판의 이동폭(+0.2벌)으로는 즉시 되감기 문턱(2.1벌)에 닿지 않고,
+     되감기 자체는 멎은 뒤 140ms 에 오므로 끄는 중에 좌표가 바뀔 일이 없다.
+
+     **끄는 동안은 스냅을 풀어야 한다.** mandatory 스냅 상자는 프로그램이 넣는
+     scrollLeft 를 그 자리에서 스냅 지점으로 양자화한다 — 중간 좌표가 다 카드
+     단위로 붙어서, 850ms 곡선이 통째로 점프 한 번이 됐다. 도착 좌표가 곧 스냅
+     지점이라 되돌리는 순간 튀지 않는다. */
+  function slide(dist) {
+    var from = deck.scrollLeft, t0 = performance.now(), D = 850;
+    cancelAnimationFrame(glide);
+    deck.style.scrollSnapType = 'none';
+    function done() { deck.style.scrollSnapType = ''; }
+    function step(t) {
+      if (held) { done(); return; }
+      var p = Math.min(1, (t - t0) / D);
+      var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      deck.scrollLeft = from + dist * e;
+      if (p < 1) glide = requestAnimationFrame(step);
+      else done();
+    }
+    glide = requestAnimationFrame(step);
+  }
+  deck.addEventListener('wheel', function () {
+    cancelAnimationFrame(glide);
+    deck.style.scrollSnapType = ''; // 끌다 만 채 풀린 스냅이 남지 않게
+  }, { passive: true });
+
+  function tick() {
+    if (held) return;
+    if (!document.hidden) {
+      var r = deck.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < innerHeight) {
+        slide(setW / originals.length);
+        return; // 이 스크롤이 멎으면 scroll 리스너가 다음 판을 예약한다
+      }
+    }
+    plan();
+  }
+  function plan() {
+    clearTimeout(auto);
+    if (still.matches) return;
+    auto = setTimeout(tick, 2000);
+  }
+  deck.addEventListener('pointerdown', function () { held = true; clearTimeout(auto); });
+  addEventListener('pointerup', function () { held = false; plan(); });
+  addEventListener('pointercancel', function () { held = false; plan(); });
+  addEventListener('visibilitychange', plan);
+  plan();
+
+})();
+</script>
+<script>
+(function(){
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var clamp=function(x){return Math.max(0,Math.min(1,x))};
+  var seg=function(t,a,b){return clamp((t-a)/(b-a))};
+  var ease=function(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  var lerp=function(a,b,t){return a+(b-a)*t};
+  var fmt=function(s){s=Math.max(0,Math.ceil(s-0.001));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  var $=function(id){return document.getElementById(id)};
+  var $$=function(sel,el){return Array.prototype.slice.call((el||document).querySelectorAll(sel))};
+  var RC=2*Math.PI*145;
+
+  // 폰 목업 크기 맞추기
+  function fit(){$$('.mock .screen').forEach(function(sc){var ui=sc.querySelector('.ui');if(ui)ui.style.setProperty('--k',(sc.clientWidth/393).toFixed(4))})}
+  fit();window.addEventListener('resize',fit);
+
+  function steps(list,i){$$('li',list).forEach(function(li,k){li.classList.toggle('on',k===i)})}
+
+  // ---- 라이브 액티비티 ----
+  var L={ui:$('lvUi'),app:$('lvApp'),off:$('lvOff'),lock:$('lvLock'),lockW:$('lvLockW'),home:$('lvHomeBar'),card:$('laCard'),apArc:$('apArc'),apClock:$('apClock'),
+    box:$('diBox'),c:$('diC'),m:$('diM'),e:$('diE'),min:$('diMin'),time:$('diTime'),gw:$('lvGlowW'),gr:$('lvGlowR'),steps:$('liveSteps'),
+    arcs:$$('#live .lc-arc'),trks:$$('#live .lc-trk'),times:$$('#live .lc-time'),lbls:$$('#live .lc-lbl'),bars:$$('#live .lc-bar'),segs:$$('#live .lc-seg'),
+    darcs:$$('#live .di-arc'),dtrks:$$('#live .di-trk'),rest:null};
+  var LIVE_LEN=14.4;
+  function live(T,still){
+    var rest=T>=4,rem=rest?20-2*(T-4):8-2*T,frac=rest?rem/20:rem/40,tm=fmt(rem);
+    if(L.rest!==rest){L.rest=rest;
+      var col=rest?'#3FD3C0':'#FF4D5E',trk=rest?'rgba(18,137,124,.34)':'rgba(211,47,62,.34)',g=rest?'63,211,192':'255,77,94';
+      L.arcs.forEach(function(a){a.setAttribute('stroke',col)});L.trks.forEach(function(a){a.setAttribute('stroke',trk)});
+      L.darcs.forEach(function(a){a.setAttribute('stroke',col)});L.dtrks.forEach(function(a){a.setAttribute('stroke',rest?'rgba(18,137,124,.3)':'rgba(211,47,62,.3)')});
+      L.times.forEach(function(el){el.style.color=col});L.lbls.forEach(function(el){el.style.color=col;el.textContent=rest?'휴식':'운동'});
+      L.bars.forEach(function(el){el.style.background=col});L.segs.forEach(function(el){el.textContent=(rest?4:3)+' / 12 구간'});
+      L.time.style.color=col;
+      L.card.style.background='radial-gradient(circle at 46px 46px,rgba('+g+',.3) 0%,rgba('+g+',.1) 70px,rgba('+g+',0) 230px),#000000';
+      L.gw.style.opacity=rest?'0':'1';L.gr.style.opacity=rest?'1':'0';
+    }
+    L.arcs.forEach(function(a){a.setAttribute('stroke-dashoffset',(131.9*(1-frac)).toFixed(2))});
+    L.times.forEach(function(el){el.textContent=tm});
+    var sp=rest?(3+(1-rem/20))/12:(2+(1-rem/40))/12;L.bars.forEach(function(el){el.style.width=(sp*100).toFixed(1)+'%'});
+    L.darcs.forEach(function(a){a.setAttribute('stroke-dashoffset',(54*(1-frac)).toFixed(2))});L.time.textContent=tm;
+    L.apArc.setAttribute('stroke-dasharray',(frac*RC).toFixed(1)+' '+RC.toFixed(1));L.apArc.setAttribute('stroke-dashoffset',(-(1-frac)*RC).toFixed(1));L.apClock.textContent=tm;
+    // 1. 잠금
+    var locked=T>=1.15;
+    L.off.style.opacity=(locked?1-seg(T,1.15,1.5):seg(T,1,1.15)).toFixed(3);
+    L.app.style.opacity=locked?'0':'1';L.lock.style.opacity=locked?'1':'0';
+    var la=ease(seg(T,1.5,1.9));L.card.style.opacity=la.toFixed(3);L.card.style.transform='translateY('+(36*(1-la)).toFixed(1)+'px)';
+    // 4. 잠금 해제 → 다이내믹 아일랜드
+    var un=ease(seg(T,6.5,7.1));L.lockW.style.transform='translateY('+(-880*un).toFixed(1)+'px)';L.home.style.opacity=un.toFixed(3);
+    var d0=ease(seg(T,7,7.4)),ex=ease(seg(T,8.8,9.2))*(1-ease(seg(T,10.3,10.7))),mm=ease(seg(T,11.3,11.6))*(1-ease(seg(T,12.8,13.1)));
+    var w=lerp(lerp(124,183,d0),150,mm),h=36,r=18;
+    if(ex>0){w=lerp(183,369,ex);h=lerp(36,118,ex);r=lerp(18,40,ex)}
+    L.box.style.width=w.toFixed(1)+'px';L.box.style.height=h.toFixed(1)+'px';L.box.style.borderRadius=r.toFixed(1)+'px';
+    L.box.style.opacity=T>=6.95?'1':'0';
+    L.c.style.opacity=(d0*(1-mm)*(1-seg(ex,0,.35))).toFixed(3);L.m.style.opacity=mm.toFixed(3);
+    L.min.style.opacity=mm.toFixed(3);L.min.style.transform='scale('+mm.toFixed(3)+')';
+    L.e.style.opacity=seg(ex,.45,1).toFixed(3);
+    L.ui.style.opacity=still?'1':Math.min(seg(T,0,.35),1-seg(T,13.9,14.3)).toFixed(3);
+    if(!still)steps(L.steps,T<4?0:T<6.5?1:(T>=8.8&&T<10.3)?3:2);
+  }
+
+  // ---- 공유 카드 ----
+  var NAMES=['기본 · 종목 목록','사진 · 숫자 스택','사진 · 비율 막대','링 히어로','타이포 포스터'];
+  var S={ui:$('shUi'),cards:$$('#share .scard'),chrome:$('shChrome'),name:$('shName'),dots:$$('#share .sdot'),dim:$('shDim'),sheet:$('shSheet'),steps:$('shareSteps'),idx:-1};
+  var SHARE_LEN=12;
+  function share(T,still){
+    var a=0;for(var k=0;k<4;k++)a+=ease(seg(T,.8+1.3*k,1.3+1.3*k));
+    var pk=ease(seg(T,5.6,6.2)),sh=ease(seg(T,6.9,7.5));
+    S.cards.forEach(function(el,i){
+      var off=i-a,ao=Math.min(Math.abs(off),1.6),near=Math.min(ao,1),chosen=i===4;
+      var s=.8-.12*near,tx=off*(300+160*pk),ty=0,o=1-.6*near;
+      if(chosen){s=lerp(s,.88,pk);ty=-14*pk;s=lerp(s,.53,sh);ty=lerp(ty,-122,sh)}else o*=1-pk;
+      el.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+s.toFixed(4)+')';
+      el.style.opacity=(Math.abs(off)>2.2?0:o).toFixed(3);
+      el.style.zIndex=chosen&&sh>0?'16':String(10-Math.round(ao*4));
+      el.style.boxShadow=near<.5?'0 '+(24+20*pk).toFixed(0)+'px '+(60+40*pk).toFixed(0)+'px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,'+(.08+.1*pk).toFixed(2)+')':'none';
+    });
+    var ci=Math.round(a);
+    if(S.idx!==ci){S.idx=ci;S.name.textContent=NAMES[ci];S.dots.forEach(function(d,k){d.classList.toggle('on',k===ci)})}
+    S.chrome.style.opacity=((1-.7*pk)*(1-sh)).toFixed(3);
+    S.dim.style.opacity=(.3*sh).toFixed(3);
+    S.sheet.style.transform='translateY('+(470*(1-sh)).toFixed(1)+'px)';
+    S.ui.style.opacity=still?'1':Math.min(seg(T,0,.35),1-seg(T,11.3,11.8)).toFixed(3);
+    if(!still)steps(S.steps,T<.8?0:T<6.9?1:2);
+  }
+
+  // 화면에 보일 때만 재생. 움직임 줄이기: 애니메이션 없이 마지막 모습
+  var scenes=[{el:$('live'),fn:live,len:LIVE_LEN,still:9.8,t:0,vis:false},{el:$('share'),fn:share,len:SHARE_LEN,still:10,t:0,vis:false}];
+  function still(){scenes.forEach(function(s){s.fn(s.still,true);$$('.steps li',s.el).forEach(function(li){li.classList.remove('on')})})}
+  var last=0,raf=0;
+  function tick(now){
+    var dt=last?Math.min(.1,(now-last)/1000):0;last=now;
+    scenes.forEach(function(s){if(s.vis&&!document.hidden){s.t=(s.t+dt)%s.len;s.fn(s.t,false)}});
+    raf=requestAnimationFrame(tick);
+  }
+  function start(){
+    if(reduce.matches){cancelAnimationFrame(raf);raf=0;still();return}
+    scenes.forEach(function(s){s.fn(s.t,false)});
+    if(!raf){last=0;raf=requestAnimationFrame(tick)}
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){scenes.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})})},{threshold:.25});
+    scenes.forEach(function(s){io.observe(s.el)});
+  }else scenes.forEach(function(s){s.vis=true});
+  if(reduce.addEventListener)reduce.addEventListener('change',start);
+  start();
+})();
+</script>
+</body></html>
