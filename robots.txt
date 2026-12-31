@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://intava.github.io/sitemap.xml
